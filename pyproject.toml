@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drone_follow"
+version = "0.1.0"
+description = "Isaac Lab task: a quadrotor learns to follow a walking person."
+requires-python = ">=3.10"
+
+[project.entry-points."isaaclab.tasks"]
+drone_follow = "drone_follow.tasks"
+
+[tool.setuptools.packages.find]
+include = ["drone_follow", "drone_follow.*"]
