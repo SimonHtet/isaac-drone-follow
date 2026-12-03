@@ -4,6 +4,10 @@ A custom reinforcement-learning task for **NVIDIA Isaac Lab 3.0 / Isaac Sim 6.2*
 
 The policy controls the **four propeller thrusts directly** (no position controller underneath), so it has to learn stabilisation, tracking and heading control at the same time.
 
+![Trained policy following a walking person](docs/demo.gif)
+
+*The trained policy (iteration 500). Orange capsule: the simulated person. Green sphere: the follow point the drone must hold. The drone starts off-target, catches up, then tracks the person as they walk, stop and turn.*
+
 ![Training curves](docs/training_curves.png)
 
 ## Results
@@ -61,11 +65,16 @@ Requires Isaac Sim 6.2 + Isaac Lab 3.0 (release/3.0.0). Tested on Windows 11 wit
 pip install -e . --no-deps --no-build-isolation
 
 # train
-.\isaaclab.bat -p scripts\reinforcement_learning\train.py --rl_library rsl_rl --task Drone-Follow-Person-v0 --headless
+.\isaaclab.bat -p scripts\reinforcement_learning\train.py --rl_library rsl_rl --task Drone-Follow-Person-v0
 
 # watch the trained policy
 .\isaaclab.bat -p scripts\reinforcement_learning\play.py --rl_library rsl_rl --task Drone-Follow-Person-v0 --num_envs 16 --checkpoint <path>\checkpoints\model_499.pt --viz kit
+
+# record a video with a camera that follows the drone (needs moviepy<2)
+.\isaaclab.bat -p scripts\reinforcement_learning\play.py --rl_library rsl_rl --task Drone-Follow-Person-v0 --num_envs 1 --checkpoint <path>\checkpoints\model_499.pt --video --video_length 300 env.viewer.origin_type=asset_root env.viewer.asset_name=robot "env.viewer.eye=[-4.5,-4.5,3.8]" "env.viewer.lookat=[0.8,0.8,-1.5]"
 ```
+
+Isaac Lab 3.0 runs headless by default; add `--viz kit` to open a window.
 
 ## Next steps
 
